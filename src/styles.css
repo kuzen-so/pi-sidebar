@@ -1,0 +1,71 @@
+/* Pi Sidebar 自定义样式（xterm.css 由 build 脚本拼在前面） */
+
+.pi-sidebar {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0;
+}
+
+/* ---- 顶栏 ---- */
+.pi-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  flex-shrink: 0;
+}
+
+/* 📎 引用当前笔记芯片（点击插入路径到终端） */
+.pi-attach-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 70%;
+  padding: 2px 8px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 10px;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.pi-attach-chip:hover {
+  color: var(--text-normal);
+  border-color: var(--interactive-accent);
+}
+
+.pi-attach-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pi-icon-btn {
+  font-size: var(--font-ui-smaller);
+  padding: 2px 8px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* ---- 终端 ---- */
+.pi-terminal-host {
+  flex: 1;
+  min-height: 0;
+  padding: 4px 0 4px 6px;
+  background: transparent;
+  color: var(--text-normal);
+  overflow: hidden;
+}
+
+.pi-terminal-host .xterm {
+  height: 100%;
+}
+
+/* 覆盖 xterm 默认的黑色视口，透明背景才能生效 */
+.pi-terminal-host .xterm-viewport {
+  background-color: transparent !important;
+}

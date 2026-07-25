@@ -1,0 +1,9 @@
+{
+  "id": "pi-sidebar",
+  "name": "Pi Sidebar",
+  "version": "2.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "在侧边栏终端里使用 pi coding agent（完整 TUI，支持 /命令）",
+  "author": "kuzen",
+  "isDesktopOnly": true
+}
