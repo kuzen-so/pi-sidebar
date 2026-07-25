@@ -56,16 +56,11 @@
   flex: 1;
   min-height: 0;
   padding: 4px 0 4px 6px;
-  background: transparent;
+  background: var(--background-primary);
   color: var(--text-normal);
   overflow: hidden;
 }
 
 .pi-terminal-host .xterm {
   height: 100%;
-}
-
-/* 覆盖 xterm 默认的黑色视口，透明背景才能生效 */
-.pi-terminal-host .xterm-viewport {
-  background-color: transparent !important;
 }

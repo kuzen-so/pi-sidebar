@@ -11574,18 +11574,24 @@ var PiTerminalView = class extends ItemView {
   }
   initTerminal() {
     if (!this.termHost || !this.termHost.isConnected) return;
-    const styles = getComputedStyle(this.termHost);
     const monoFont = getComputedStyle(document.body).getPropertyValue("--font-monospace") || "monospace";
+    const termTheme = () => {
+      const s = getComputedStyle(this.termHost);
+      return { background: s.backgroundColor, foreground: s.color };
+    };
     this.term = new Terminal({
       cursorBlink: true,
       fontSize: 13,
       fontFamily: monoFont,
-      theme: {
-        // 透明背景，融进 Obsidian 侧栏底色
-        background: "rgba(0, 0, 0, 0)",
-        foreground: styles.color
-      },
+      theme: termTheme(),
       allowProposedApi: true
+    });
+    this.themeObserver = new MutationObserver(() => {
+      if (this.term) this.term.options.theme = termTheme();
+    });
+    this.themeObserver.observe(document.body, {
+      attributes: true,
+      attributeFilter: ["class"]
     });
     this.fitAddon = new FitAddon();
     this.term.loadAddon(this.fitAddon);
@@ -11712,6 +11718,10 @@ var PiTerminalView = class extends ItemView {
     if (this.resizeObserver) {
       this.resizeObserver.disconnect();
       this.resizeObserver = null;
+    }
+    if (this.themeObserver) {
+      this.themeObserver.disconnect();
+      this.themeObserver = null;
     }
     if (this.term) {
       this.term.dispose();
